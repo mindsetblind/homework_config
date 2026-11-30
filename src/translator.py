@@ -106,7 +106,8 @@ class Evaluator(Transformer):
             else:
                 stack.append(instruction)
         if len(stack) != UNARY_ARITY:
-            raise ConfigError(*position, "выражение должно вернуть одно значение")
+            message = "выражение должно вернуть одно значение"
+            raise ConfigError(*position, message)
         return stack.pop()
 
 
